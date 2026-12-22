@@ -17,6 +17,34 @@ import { SettingsScreen } from './settings';
 fixClock();
 
 describe('Settings', () => {
+  it('saves a valid default as it is typed, and drops an invalid one', async () => {
+    const db = await renderScreen(SettingsScreen, wednesday);
+    const field = await screen.findByLabelText('Default percentage');
+    await fireEvent.changeText(field, '80');
+    await waitFor(async () => expect((await loadAll(db)).settings.defaultTarget).toBe(80));
+    await fireEvent.changeText(field, '800');
+    expect(await screen.findByText('Enter a whole number from 1 to 100')).toBeTruthy();
+    await fireEvent(field, 'blur');
+    expect(await screen.findByDisplayValue('80')).toBeTruthy();
+    expect((await loadAll(db)).settings.defaultTarget).toBe(80);
+  });
+
+  it('turns a restored reminder off when this phone refuses permission', async () => {
+    const incoming = appData({ settings: { ...appData().settings, reminderOn: true } });
+    jest.mocked(pickBackupText).mockResolvedValueOnce(createBackup(incoming, NOW));
+    jest.mocked(allowReminders).mockResolvedValueOnce(false);
+    const db = await renderScreen(SettingsScreen, wednesday);
+    await fireEvent.press(await screen.findByRole('button', { name: 'Restore a backup' }));
+    await waitFor(() => expect(Alert.alert).toHaveBeenCalledTimes(1));
+    const buttons = jest.mocked(Alert.alert).mock.lastCall?.[2];
+    buttons?.find((button) => button.text === 'Replace')?.onPress?.();
+    await waitFor(async () => {
+      const { subjects, settings } = await loadAll(db);
+      expect(subjects).toHaveLength(1);
+      expect(settings.reminderOn).toBe(false);
+    });
+  });
+
   it('keeps the reminder off when permission is refused', async () => {
     jest.mocked(allowReminders).mockResolvedValueOnce(false);
     const db = await renderScreen(SettingsScreen, wednesday);

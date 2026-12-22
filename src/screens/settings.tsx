@@ -26,12 +26,10 @@ const DELAYS = [
 ];
 
 export function SettingsScreen() {
-  const { settings } = useAppData().register.data;
   return (
     <Screen title="Settings">
       <Gutter>
-        {/* Remounts after a restore, so the box shows the restored number. */}
-        <DefaultTarget key={settings.defaultTarget} />
+        <DefaultTarget />
         <Semester />
         <Reminder />
         <Backup />
@@ -59,19 +57,21 @@ function useSettings() {
 
 function DefaultTarget() {
   const { settings, change } = useSettings();
-  const [text, setText] = useState(String(settings.defaultTarget));
-  const value = parseWhole(text, MIN_TARGET, MAX_TARGET, null);
+  // What is being typed. null shows the saved number, which a restored backup can change.
+  const [draft, setDraft] = useState<string | null>(null);
+  const isValid = (text: string) => parseWhole(text, MIN_TARGET, MAX_TARGET, null) !== null;
   return (
     <Section title="Required percentage" note="Used by every subject without its own.">
       <Field
         label="Default percentage"
-        value={text}
-        onChange={setText}
-        onBlur={() => {
-          if (value !== null && value !== settings.defaultTarget) change({ defaultTarget: value });
+        value={draft ?? String(settings.defaultTarget)}
+        onChange={(text) => {
+          setDraft(text);
+          if (isValid(text)) change({ defaultTarget: Number(text) });
         }}
+        onBlur={() => setDraft(null)}
         keyboardType="number-pad"
-        error={value === null ? TARGET_ERROR : undefined}
+        error={draft === null || isValid(draft) ? undefined : TARGET_ERROR}
       />
     </Section>
   );
@@ -206,7 +206,10 @@ function Backup() {
             text: 'Replace',
             style: 'destructive',
             onPress: async () => {
-              if (await save((db) => replaceAll(db, data))) Alert.alert('Backup restored');
+              // On a new phone the reminder still needs permission and its channel.
+              const reminderOn = data.settings.reminderOn && (await allowReminders());
+              const restored = { ...data, settings: { ...data.settings, reminderOn } };
+              if (await save((db) => replaceAll(db, restored))) Alert.alert('Backup restored');
             },
           },
         ],

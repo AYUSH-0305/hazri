@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { formatTime } from '@/domain/dates';
@@ -16,6 +17,12 @@ export interface LastMark {
   readonly status: Status | null;
 }
 
+/**
+ * After a tap the dock moves on to the next class. A second tap this soon is a double tap on the old
+ * one, and must not mark the new one.
+ */
+const DOUBLE_TAP_MS = 500;
+
 interface Props {
   readonly register: Register;
   readonly classes: readonly ClassOccurrence[];
@@ -28,6 +35,13 @@ interface Props {
 export function MarkDock({ register, classes, last, onMark, onUndo }: Props) {
   const theme = useTheme();
   const large = useLargeText();
+  const lastTap = useRef(-Infinity);
+  const markOnce: Props['onMark'] = (item, status) => {
+    const now = Date.now();
+    if (now - lastTap.current < DOUBLE_TAP_MS) return;
+    lastTap.current = now;
+    onMark(item, status);
+  };
   const next = classes.find((item) => item.status === null);
   return (
     <View style={[styles.dock, { backgroundColor: theme.raised, borderTopColor: theme.boxLine }]}>
@@ -40,9 +54,9 @@ export function MarkDock({ register, classes, last, onMark, onUndo }: Props) {
             <Txt>{currentStanding(register.data, next.subject).sentence}</Txt>
           </View>
           <View style={[styles.actions, large && styles.stacked]}>
-            <DockButton label="Present" item={next} status="present" onMark={onMark} solid />
-            <DockButton label="Absent" item={next} status="absent" onMark={onMark} danger />
-            <DockButton label="Cancelled" item={next} status="cancelled" onMark={onMark} />
+            <DockButton label="Present" item={next} status="present" onMark={markOnce} solid />
+            <DockButton label="Absent" item={next} status="absent" onMark={markOnce} danger />
+            <DockButton label="Cancelled" item={next} status="cancelled" onMark={markOnce} />
           </View>
         </>
       ) : (

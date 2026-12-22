@@ -5,7 +5,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import { loadAll } from '@/data/repository';
 import { d, holiday, slot } from '@/testing/factories';
-import { fixClock } from '@/testing/clock';
+import { fixClock, NOW } from '@/testing/clock';
 import { renderScreen, wednesday } from '@/testing/render-screen';
 
 import { TodayScreen } from './today';
@@ -34,6 +34,18 @@ describe('Today', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Undo' }));
     expect(await screen.findByText('0 of 2 marked')).toBeTruthy();
     expect((await loadAll(db)).records).toEqual([]);
+  });
+
+  it('treats a quick second tap as a double tap, not a mark for the next class', async () => {
+    const db = await renderScreen(TodayScreen, wednesday);
+    await fireEvent.press(await screen.findByTestId('dock-present'));
+    await screen.findByText('DBMS, 11:00 am');
+    await fireEvent.press(screen.getByTestId('dock-present'));
+    expect((await loadAll(db)).records).toHaveLength(1);
+
+    jest.setSystemTime(NOW.getTime() + 1000);
+    await fireEvent.press(screen.getByTestId('dock-present'));
+    expect(await screen.findByText('2 of 2 marked')).toBeTruthy();
   });
 
   it('marks any row out of order, and undo restores the mark before', async () => {
