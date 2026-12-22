@@ -41,3 +41,7 @@ Each entry: the choice, what else was possible, and why.
     per test file here. One test drives the real routes, and the Maestro flow covers them on a device.
 19. **Android only.** Forms use Android's date and time dialogs, and no iPhone was available to check.
 20. **Theme follows the phone.** No in-app switch, because the phone already has one.
+21. **The emulator runs on GitHub Actions.** Alternative: this PC, which had too little free disk and
+    memory. Actions is free for public repositories, and anyone can run the check again.
+22. **The dock ignores a second tap within half a second.** After a tap it moves to the next class, so a
+    double tap would otherwise mark a class the student didn't mean.
