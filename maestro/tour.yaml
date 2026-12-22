@@ -1,0 +1,45 @@
+# Visits every screen with demo data and takes a picture of each. scripts/device-check.sh runs it.
+appId: io.github.ayush0305.hazri
+env:
+  SET: ${SET || 'light'}
+---
+- launchApp
+- extendedWaitUntil:
+    visible: '.* marked'
+    timeout: 30000
+- takeScreenshot: results/screens/${SET}-today
+- tapOn: 'Subjects'
+- assertVisible: 'Operating Systems.*'
+- takeScreenshot: results/screens/${SET}-subjects
+- tapOn: 'Database Management Systems.*'
+- assertVisible: '.* attended. Target.*'
+- takeScreenshot: results/screens/${SET}-subject
+- tapOn: 'Edit Database Management Systems'
+- assertVisible: 'Weekly classes'
+- takeScreenshot: results/screens/${SET}-subject-form
+- back
+- back
+- scrollUntilVisible:
+    element: 'See weekly timetable'
+- tapOn: 'See weekly timetable'
+- assertVisible: 'Monday'
+- takeScreenshot: results/screens/${SET}-timetable
+- back
+- tapOn: 'Planner'
+- scrollUntilVisible:
+    element:
+      id: 'day-.*-30'
+- tapOn:
+    id: 'day-.*-30'
+- tapOn:
+    id: 'day-.*-31'
+- takeScreenshot: results/screens/${SET}-planner
+- tapOn: 'Settings'
+- assertVisible: 'Required percentage'
+- takeScreenshot: results/screens/${SET}-settings
+- scrollUntilVisible:
+    element: 'Holidays'
+- tapOn: 'Holidays'
+- assertVisible: 'Add a holiday'
+- takeScreenshot: results/screens/${SET}-holidays
+- back

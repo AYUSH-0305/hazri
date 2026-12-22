@@ -1,0 +1,16 @@
+# Turns the reminder on and accepts Android's permission prompt.
+appId: io.github.ayush0305.hazri
+---
+- launchApp
+- tapOn: 'Settings'
+- scrollUntilVisible:
+    element: 'Remind me to mark classes after the last one'
+    centerElement: true
+- tapOn:
+    text: 'Remind me to mark classes after the last one'
+    index: 1
+- tapOn:
+    text: 'Allow'
+    optional: true
+- assertVisible: '15 min'
+- takeScreenshot: results/screens/light-reminder

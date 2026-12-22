@@ -68,8 +68,7 @@ appId: io.github.ayush0305.hazri
 - tapOn: 'Planner'
 - tapOn: 'Next month'
 - tapOn:
-    text: '.* 1 .*'
-    index: 0
+    id: 'day-.*-01'
 - assertVisible: '1 day off.*'
 - assertVisible: 'Misses 1 class.*'
 - takeScreenshot: results/screens/05-planner

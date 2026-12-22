@@ -1,0 +1,81 @@
+name: Android build and device check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      [
+        src/**,
+        assets/**,
+        maestro/**,
+        scripts/**,
+        app.config.ts,
+        package-lock.json,
+        .github/workflows/device.yml,
+      ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: device-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  device:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci --no-audit --no-fund
+      - run: npx expo prebuild --platform android --no-install
+      - name: Build release APK for the emulator
+        working-directory: android
+        run: ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --console=plain
+      - name: Check size and permissions
+        run: |
+          mkdir -p results
+          sh scripts/inspect-apk.sh > results/apk.txt || (cat results/apk.txt; exit 1)
+          cat results/apk.txt
+      - name: Install Maestro
+        run: |
+          curl -fsSL https://get.maestro.mobile.dev | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+        env:
+          MAESTRO_VERSION: 2.12.1
+      - name: Allow hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: sh scripts/device-check.sh android/app/build/outputs/apk/release/app-release.apk
+        env:
+          MAESTRO_CLI_NO_ANALYTICS: 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: device-results
+          path: |
+            results/
+            ~/.maestro/tests/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hazri-emulator-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
