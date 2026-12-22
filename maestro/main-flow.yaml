@@ -1,0 +1,75 @@
+# Setup, marking and planning, starting from an empty app. Needs an installed build:
+#   maestro test maestro/main-flow.yaml
+appId: io.github.ayush0305.hazri
+---
+- launchApp:
+    clearState: true
+- assertVisible: 'Start your register'
+- takeScreenshot: results/screens/01-empty
+
+# Setup: a class every day, so the flow works on any date.
+- tapOn: 'Add a subject'
+- tapOn:
+    id: 'subject-name'
+- inputText: 'Operating Systems'
+- hideKeyboard
+- tapOn:
+    id: 'add-day-1'
+- tapOn:
+    id: 'add-day-2'
+- tapOn:
+    id: 'add-day-3'
+- tapOn:
+    id: 'add-day-4'
+- tapOn:
+    id: 'add-day-5'
+- tapOn:
+    id: 'add-day-6'
+- tapOn:
+    id: 'add-day-7'
+- takeScreenshot: results/screens/02-subject-form
+- scrollUntilVisible:
+    element: 'Classes held'
+    centerElement: true
+- tapOn: 'Classes held'
+- inputText: '32'
+- hideKeyboard
+- tapOn: 'Classes attended'
+- inputText: '26'
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: 'save-subject'
+- tapOn:
+    id: 'save-subject'
+
+# Marking, undo and changing a mark. 26 of 32, then 27 of 33.
+- assertVisible: '0 of 1 marked'
+- assertVisible: 'You can miss 2 more'
+- tapOn:
+    id: 'dock-present'
+- assertVisible: '1 of 1 marked'
+- assertVisible: 'You can miss 3 more'
+- takeScreenshot: results/screens/03-today-marked
+- tapOn: 'Undo'
+- assertVisible: '0 of 1 marked'
+- tapOn:
+    id: 'dock-present'
+
+# Subject detail.
+- tapOn: 'Subjects'
+- tapOn: 'Operating Systems.*'
+- assertVisible: '81.8%'
+- assertVisible: '27 of 33 attended.*'
+- takeScreenshot: results/screens/04-subject
+- back
+
+# Planning: one day off costs one class.
+- tapOn: 'Planner'
+- tapOn: 'Next month'
+- tapOn:
+    text: '.* 1 .*'
+    index: 0
+- assertVisible: '1 day off.*'
+- assertVisible: 'Misses 1 class.*'
+- takeScreenshot: results/screens/05-planner
