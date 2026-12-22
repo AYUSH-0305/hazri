@@ -13,11 +13,12 @@ import { formatShort, monthOf, type LocalDate } from '@/domain/dates';
 import { planDaysOff, type SubjectPlan } from '@/domain/planner';
 import { useAppData } from '@/state/app-data';
 import { size, space } from '@/theme/tokens';
-import { useLargeText, useTheme } from '@/theme/use-theme';
+import { useLargeText, useShortScreen, useTheme } from '@/theme/use-theme';
 
 export function PlannerScreen() {
   const theme = useTheme();
   const large = useLargeText();
+  const short = useShortScreen();
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { register, today } = useAppData();
@@ -46,11 +47,13 @@ export function PlannerScreen() {
   const plans = planDaysOff(register, today, daysOff);
   const lastDay = [...daysOff].sort().at(-1);
 
+  const title = (
+    <Txt variant="title" accessibilityRole="header" style={styles.title}>
+      Planner
+    </Txt>
+  );
   const results = (
     <>
-      <Txt variant="title" accessibilityRole="header" style={styles.title}>
-        Planner
-      </Txt>
       <Txt style={styles.intro} accessibilityLiveRegion="polite">
         {lastDay === undefined
           ? 'Pick the days you want off. Nothing is saved.'
@@ -81,18 +84,25 @@ export function PlannerScreen() {
   );
 
   const page = [styles.page, { backgroundColor: theme.page, paddingTop: insets.top }];
-  // With large text the calendar would leave no room for results, so the whole page scrolls.
-  if (large) {
+  // Docked, the calendar would leave no room for results here, so the whole page scrolls instead. It
+  // comes first so that it stays still while the results below it grow.
+  if (large || short) {
     return (
-      <ScrollView style={page}>
-        {results}
-        {calendar}
-      </ScrollView>
+      <View style={page}>
+        <ScrollView>
+          {title}
+          {calendar}
+          {results}
+        </ScrollView>
+      </View>
     );
   }
   return (
     <View style={page}>
-      <ScrollView>{results}</ScrollView>
+      <ScrollView>
+        {title}
+        {results}
+      </ScrollView>
       {calendar}
     </View>
   );
@@ -121,7 +131,7 @@ function PlanRow({ plan }: { readonly plan: SubjectPlan }) {
 const styles = StyleSheet.create({
   page: { flex: 1 },
   title: { paddingHorizontal: size.gutter, paddingTop: space.lg },
-  intro: { paddingHorizontal: size.gutter, paddingBottom: space.md },
+  intro: { paddingHorizontal: size.gutter, paddingVertical: space.sm },
   row: {
     flexDirection: 'row',
     borderTopWidth: 1,

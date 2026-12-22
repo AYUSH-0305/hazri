@@ -96,7 +96,7 @@ export function SubjectFormScreen() {
           title="Weekly classes"
           note="Tap a day to add a class. Tap again for a second one."
         >
-          <View style={styles.wrap}>
+          <View style={styles.days}>
             {WEEKDAYS.map((weekday) => (
               <Button
                 key={weekday}
@@ -104,6 +104,7 @@ export function SubjectFormScreen() {
                 accessibilityLabel={`Add a class on ${weekdayName(weekday)}`}
                 testID={`add-day-${weekday}`}
                 onPress={() => addSlot(weekday)}
+                style={styles.dayButton}
               />
             ))}
           </View>
@@ -234,6 +235,9 @@ function SlotEditor({
 
 const styles = StyleSheet.create({
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  days: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
+  // Seven fit across most phones. Narrower ones wrap.
+  dayButton: { minWidth: size.touch, flexGrow: 1, paddingHorizontal: 0 },
   slot: { borderTopWidth: 1, paddingTop: space.sm, gap: space.sm },
   slotTop: { flexDirection: 'row', alignItems: 'center' },
   day: { flex: 1 },

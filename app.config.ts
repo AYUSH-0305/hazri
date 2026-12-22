@@ -29,6 +29,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       'android.permission.SYSTEM_ALERT_WINDOW',
       'android.permission.READ_EXTERNAL_STORAGE',
       'android.permission.WRITE_EXTERNAL_STORAGE',
+      // Pulled in by libraries for push messages and install tracking, which Hazri doesn't do.
+      'com.google.android.c2dm.permission.RECEIVE',
+      'com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE',
       ...(isDevelopment
         ? []
         : ['android.permission.INTERNET', 'android.permission.ACCESS_NETWORK_STATE']),

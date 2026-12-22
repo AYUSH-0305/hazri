@@ -9,8 +9,10 @@ env:
     timeout: 30000
 - takeScreenshot: results/screens/${SET}-today
 - tapOn: 'Subjects'
-- assertVisible: 'Operating Systems.*'
+- assertVisible: 'Computer Networks Lab.*'
 - takeScreenshot: results/screens/${SET}-subjects
+- scrollUntilVisible:
+    element: 'Database Management Systems.*'
 - tapOn: 'Database Management Systems.*'
 - assertVisible: '.* attended. Target.*'
 - takeScreenshot: results/screens/${SET}-subject
@@ -33,6 +35,7 @@ env:
     id: 'day-.*-30'
 - tapOn:
     id: 'day-.*-31'
+- assertVisible: '2 days off.*'
 - takeScreenshot: results/screens/${SET}-planner
 - tapOn: 'Settings'
 - assertVisible: 'Required percentage'

@@ -4,11 +4,11 @@ appId: io.github.ayush0305.hazri
 - launchApp
 - tapOn: 'Settings'
 - scrollUntilVisible:
-    element: 'Remind me to mark classes after the last one'
+    element:
+      id: 'reminder'
     centerElement: true
 - tapOn:
-    text: 'Remind me to mark classes after the last one'
-    index: 1
+    id: 'reminder'
 - tapOn:
     text: 'Allow'
     optional: true

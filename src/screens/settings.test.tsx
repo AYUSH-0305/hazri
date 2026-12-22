@@ -48,14 +48,14 @@ describe('Settings', () => {
   it('keeps the reminder off when permission is refused', async () => {
     jest.mocked(allowReminders).mockResolvedValueOnce(false);
     const db = await renderScreen(SettingsScreen, wednesday);
-    await fireEvent(await screen.findByLabelText(/^Remind me/), 'valueChange', true);
+    await fireEvent.press(await screen.findByRole('switch', { name: /^Remind me/ }));
     expect(await screen.findByText(/Notifications are blocked/)).toBeTruthy();
     expect((await loadAll(db)).settings.reminderOn).toBe(false);
   });
 
   it('schedules reminders once switched on', async () => {
     await renderScreen(SettingsScreen, wednesday);
-    await fireEvent(await screen.findByLabelText(/^Remind me/), 'valueChange', true);
+    await fireEvent.press(await screen.findByRole('switch', { name: /^Remind me/ }));
     await waitFor(() =>
       expect(jest.mocked(scheduleReminders).mock.lastCall?.[0]).toMatchObject([
         { date: '2026-12-23', unmarked: 2 },

@@ -11,7 +11,9 @@ mkdir -p results/screens
 
 adb root && adb wait-for-device
 adb shell settings put global auto_time 0
-adb shell setprop persist.sys.timezone Asia/Kolkata
+adb shell cmd alarm set-timezone Asia/Kolkata
+# The emulator's own launcher can stall while it starts, and its dialog would cover the app.
+adb shell settings put global hide_error_dialogs 1
 # A fixed Wednesday morning, so every run shows the same day: 23 December 2026, 11:20 in India.
 adb shell "TZ=Asia/Kolkata date 122311202026.00"
 adb install -r "$apk"
@@ -53,6 +55,13 @@ esac
 
 run -e SET="$set" maestro/tour.yaml
 if [ "$set" = light ]; then
+  # A hardware keyboard must show where the focus is.
+  adb shell am force-stop $app
+  adb shell am start -W -n $app/.MainActivity
+  sleep 5
+  for _ in 1 2 3; do adb shell input keyevent KEYCODE_TAB; done
+  sleep 1
+  adb exec-out screencap -p > results/screens/light-focus.png
   run maestro/reminder.yaml
   adb shell dumpsys alarm | grep -A6 "$app" > results/alarms.txt
 fi

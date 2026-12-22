@@ -58,7 +58,6 @@ function SubjectDetail({ subject }: { readonly subject: Subject }) {
     <Screen>
       <Stack.Screen
         options={{
-          title: subject.name,
           headerRight: () => (
             <Button
               kind="plain"
@@ -72,6 +71,9 @@ function SubjectDetail({ subject }: { readonly subject: Subject }) {
       />
       <Gutter>
         <View>
+          <Txt variant="title" accessibilityRole="header">
+            {subject.name}
+          </Txt>
           <PenPercent standing={standing} variant="figure" />
           <Txt variant="heading">{standing.sentence}</Txt>
           <Txt color="inkSoft">

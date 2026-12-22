@@ -1,7 +1,7 @@
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Linking, StyleSheet, Switch, View } from 'react-native';
+import { Alert, Linking, Pressable, StyleSheet, Switch, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { Choices, DateButton, ErrorText, Field, Section } from '@/components/form';
@@ -131,16 +131,24 @@ function Reminder() {
 
   return (
     <Section title="Reminder">
-      <View style={styles.switchRow}>
+      <Pressable
+        accessibilityRole="switch"
+        accessibilityState={{ checked: settings.reminderOn }}
+        onPress={() => toggle(!settings.reminderOn)}
+        testID="reminder"
+        style={styles.switchRow}
+      >
         <Txt style={styles.words}>Remind me to mark classes after the last one</Txt>
-        <Switch
-          accessibilityLabel="Remind me to mark classes after the last one"
-          value={settings.reminderOn}
-          onValueChange={toggle}
-          trackColor={{ true: theme.ink, false: theme.boxLine }}
-          thumbColor={theme.page}
-        />
-      </View>
+        {/* Only shows the state. The whole row is the control. */}
+        <View pointerEvents="none" importantForAccessibility="no-hide-descendants">
+          <Switch
+            focusable={false}
+            value={settings.reminderOn}
+            trackColor={{ true: theme.ink, false: theme.boxLine }}
+            thumbColor={theme.page}
+          />
+        </View>
+      </Pressable>
       {refused ? (
         <>
           <ErrorText>Notifications are blocked for Hazri. Allow them in phone settings.</ErrorText>
