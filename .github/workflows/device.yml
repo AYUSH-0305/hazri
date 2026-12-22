@@ -22,9 +22,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  device:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -46,6 +46,29 @@ jobs:
           mkdir -p results
           sh scripts/inspect-apk.sh > results/apk.txt || (cat results/apk.txt; exit 1)
           cat results/apk.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hazri-emulator-apk
+          path: |
+            android/app/build/outputs/apk/release/app-release.apk
+            results/apk.txt
+
+  device:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        set: [flow, light, dark, large-text, small, tablet]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: hazri-emulator-apk
       - name: Install Maestro
         run: |
           curl -fsSL https://get.maestro.mobile.dev | bash
@@ -65,17 +88,13 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: sh scripts/device-check.sh android/app/build/outputs/apk/release/app-release.apk
+          script: sh scripts/device-check.sh android/app/build/outputs/apk/release/app-release.apk ${{ matrix.set }}
         env:
           MAESTRO_CLI_NO_ANALYTICS: 1
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ !cancelled() }}
         with:
-          name: device-results
+          name: device-${{ matrix.set }}
           path: |
             results/
             ~/.maestro/tests/
-      - uses: actions/upload-artifact@v4
-        with:
-          name: hazri-emulator-apk
-          path: android/app/build/outputs/apk/release/app-release.apk
