@@ -145,8 +145,9 @@ function Reminder() {
           <Switch
             focusable={false}
             value={settings.reminderOn}
-            trackColor={{ true: theme.ink, false: theme.boxLine }}
-            thumbColor={theme.page}
+            trackColor={{ true: theme.boxLine, false: theme.rule }}
+            // The knob is wider than its track, so it has to stand out from the page too.
+            thumbColor={theme.ink}
           />
         </View>
       </Touchable>
