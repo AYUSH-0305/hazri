@@ -1,8 +1,9 @@
 import { useRouter } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Message } from '@/components/message';
 import { Screen } from '@/components/screen';
+import { Touchable } from '@/components/touchable';
 import { Txt } from '@/components/txt';
 import { formatTime, WEEKDAYS, weekdayName } from '@/domain/dates';
 import { useAppData } from '@/state/app-data';
@@ -36,7 +37,8 @@ export function TimetableScreen() {
             {weekdayName(weekday)}
           </Txt>
           {slots.map((slot) => (
-            <Pressable
+            <Touchable
+              ring="inside"
               key={slot.id}
               accessibilityRole="button"
               accessibilityHint="Opens the subject for editing"
@@ -53,7 +55,7 @@ export function TimetableScreen() {
                 {formatTime(slot.startMin)} to {formatTime(slot.endMin)}
                 {slot.weight > 1 ? `. Counts as ${slot.weight}` : ''}
               </Txt>
-            </Pressable>
+            </Touchable>
           ))}
         </View>
       ))}

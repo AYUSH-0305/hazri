@@ -1,9 +1,10 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { size } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
 import { Icon, type IconName } from './icon';
+import { Touchable } from './touchable';
 
 interface Props {
   readonly icon: IconName;
@@ -15,7 +16,7 @@ interface Props {
 export function IconButton({ icon, label, onPress, disabled = false }: Props) {
   const theme = useTheme();
   return (
-    <Pressable
+    <Touchable
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={{ disabled }}
@@ -24,7 +25,7 @@ export function IconButton({ icon, label, onPress, disabled = false }: Props) {
       style={({ pressed }) => [styles.button, { opacity: disabled ? 0.4 : pressed ? 0.7 : 1 }]}
     >
       <Icon name={icon} color={theme.ink} />
-    </Pressable>
+    </Touchable>
   );
 }
 

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import {
   formatLong,
@@ -16,6 +16,7 @@ import { size, space } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
 import { IconButton } from './icon-button';
+import { Touchable } from './touchable';
 import { Txt } from './txt';
 
 interface Props {
@@ -73,7 +74,7 @@ export function MonthGrid({
             const disabled = isDisabled(date);
             const detail = describe(date);
             return (
-              <Pressable
+              <Touchable
                 key={column}
                 testID={`day-${date}`}
                 accessibilityRole="button"
@@ -100,7 +101,7 @@ export function MonthGrid({
                   {partsOf(date).day}
                 </Txt>
                 {isSelected ? null : renderMark?.(date)}
-              </Pressable>
+              </Touchable>
             );
           })}
         </View>

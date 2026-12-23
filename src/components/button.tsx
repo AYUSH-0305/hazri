@@ -1,8 +1,9 @@
-import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 
 import { size, space } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
+import { Touchable } from './touchable';
 import { Txt } from './txt';
 
 interface Props {
@@ -31,7 +32,7 @@ export function Button({
   const theme = useTheme();
   const ink = danger ? 'pen' : 'ink';
   return (
-    <Pressable
+    <Touchable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       accessibilityState={{ disabled }}
@@ -54,7 +55,7 @@ export function Button({
       >
         {label}
       </Txt>
-    </Pressable>
+    </Touchable>
   );
 }
 

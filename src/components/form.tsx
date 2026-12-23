@@ -1,6 +1,6 @@
 import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, TextInput, View, type KeyboardTypeOptions } from 'react-native';
+import { StyleSheet, TextInput, View, type KeyboardTypeOptions } from 'react-native';
 
 import {
   formatTime,
@@ -14,6 +14,7 @@ import { FONT_FAMILY, size, space, textStyles } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
 import { Button } from './button';
+import { Touchable } from './touchable';
 import { Txt } from './txt';
 
 export function Section({
@@ -98,7 +99,7 @@ interface PickerProps {
 function PickerButton({ label, text, onPress }: PickerProps) {
   const theme = useTheme();
   return (
-    <Pressable
+    <Touchable
       accessibilityRole="button"
       accessibilityLabel={`${label}, ${text}. Change`}
       onPress={onPress}
@@ -108,7 +109,7 @@ function PickerButton({ label, text, onPress }: PickerProps) {
       ]}
     >
       <Txt>{text}</Txt>
-    </Pressable>
+    </Touchable>
   );
 }
 
@@ -218,7 +219,7 @@ export function Choices<T extends string | number>({
       {options.map((option) => {
         const checked = option.value === value;
         return (
-          <Pressable
+          <Touchable
             key={option.value}
             accessibilityRole="radio"
             accessibilityState={{ checked }}
@@ -232,7 +233,7 @@ export function Choices<T extends string | number>({
             <Txt variant={checked ? 'strong' : 'body'} color={checked ? 'onInk' : 'ink'}>
               {option.label}
             </Txt>
-          </Pressable>
+          </Touchable>
         );
       })}
     </View>

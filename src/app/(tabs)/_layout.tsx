@@ -2,6 +2,7 @@ import { Tabs } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon, type IconName } from '@/components/icon';
+import { Touchable } from '@/components/touchable';
 import { Txt } from '@/components/txt';
 import { useTheme } from '@/theme/use-theme';
 
@@ -19,6 +20,7 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
+        tabBarButton: (props) => <Touchable {...props} ring="inside" />,
         tabBarStyle: {
           height: 64 + insets.bottom,
           paddingTop: 6,

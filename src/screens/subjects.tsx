@@ -1,11 +1,12 @@
 import { useRouter } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { Message } from '@/components/message';
 import { PenPercent } from '@/components/pen-percent';
 import { RegisterStrip } from '@/components/register-strip';
 import { Gutter, Screen } from '@/components/screen';
+import { Touchable } from '@/components/touchable';
 import { Txt } from '@/components/txt';
 import { currentStanding } from '@/domain/standing';
 import type { AppData, Subject } from '@/domain/types';
@@ -52,7 +53,8 @@ function SubjectRow({ data, subject }: { readonly data: AppData; readonly subjec
     (record) => record.subjectId === subject.id && record.date >= subject.countFrom,
   );
   return (
-    <Pressable
+    <Touchable
+      ring="inside"
       accessibilityRole="button"
       accessibilityLabel={[subject.name, standing.percent, standing.sentence]
         .filter((part) => part !== null)
@@ -69,7 +71,7 @@ function SubjectRow({ data, subject }: { readonly data: AppData; readonly subjec
         <RegisterStrip records={records} />
       </View>
       <PenPercent standing={standing} />
-    </Pressable>
+    </Touchable>
   );
 }
 

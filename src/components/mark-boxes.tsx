@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { formatTime } from '@/domain/dates';
 import type { ClassOccurrence } from '@/domain/schedule';
@@ -6,6 +6,7 @@ import type { Status } from '@/domain/types';
 import { size } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
+import { Touchable } from './touchable';
 import { Txt } from './txt';
 
 export const STATUS_LETTER: Record<Status, string> = { present: 'P', absent: 'A', cancelled: 'C' };
@@ -29,7 +30,7 @@ export function MarkBoxes({ item, future, onMark }: Props) {
         const disabled = future && status !== 'cancelled' && !selected;
         const fill = status === 'absent' ? theme.pen : theme.ink;
         return (
-          <Pressable
+          <Touchable
             key={status}
             accessibilityRole="button"
             accessibilityLabel={`${selected ? 'Clear' : 'Mark'} ${item.subject.name}, ${formatTime(item.startMin)}, ${status}`}
@@ -51,7 +52,7 @@ export function MarkBoxes({ item, future, onMark }: Props) {
             >
               {STATUS_LETTER[status]}
             </Txt>
-          </Pressable>
+          </Touchable>
         );
       })}
     </View>

@@ -1,11 +1,12 @@
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Linking, Pressable, StyleSheet, Switch, View } from 'react-native';
+import { Alert, Linking, StyleSheet, Switch, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { Choices, DateButton, ErrorText, Field, Section } from '@/components/form';
 import { Gutter, Screen } from '@/components/screen';
+import { Touchable } from '@/components/touchable';
 import { Txt } from '@/components/txt';
 import { replaceAll, saveSettings } from '@/data/repository';
 import { MAX_TARGET, MIN_TARGET } from '@/domain/attendance';
@@ -131,7 +132,7 @@ function Reminder() {
 
   return (
     <Section title="Reminder">
-      <Pressable
+      <Touchable
         accessibilityRole="switch"
         accessibilityState={{ checked: settings.reminderOn }}
         onPress={() => toggle(!settings.reminderOn)}
@@ -148,7 +149,7 @@ function Reminder() {
             thumbColor={theme.page}
           />
         </View>
-      </Pressable>
+      </Touchable>
       {refused ? (
         <>
           <ErrorText>Notifications are blocked for Hazri. Allow them in phone settings.</ErrorText>
