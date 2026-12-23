@@ -38,7 +38,7 @@ readable at small sizes in glare.
 | Token   | Light   | Dark    | Use                               |
 | ------- | ------- | ------- | --------------------------------- |
 | page    | #F7FAFC | #131C31 | background                        |
-| raised  | #E6EEF6 | #1E2A45 | dock, inputs, tab bar             |
+| raised  | #E6EEF6 | #1E2A45 | dock, inputs, calendar panel      |
 | rule    | #B4C7DB | #3A4A6B | row lines (decorative)            |
 | boxLine | #60799A | #7F93B5 | control borders, 3:1 or better    |
 | ink     | #15224A | #EDF2FA | text, present marks, main buttons |
@@ -97,5 +97,6 @@ of the screen. Text is left aligned. The rows above can mark any class in any or
 
 - Colour is never alone: P, A and C are letters, below target is a circle and a sentence.
 - Each mark button is announced in full, such as "Mark DBMS, 11:00, absent".
+- Keyboard focus draws a 3-point ink ring, because Android's own highlight is a very pale grey.
 - Motion: only screen transitions, which follow the system's reduced-motion setting.
 - Haptics: a light confirm for present and cancelled, a different one for absent.

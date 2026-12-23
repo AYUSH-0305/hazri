@@ -97,6 +97,7 @@ If step 5 fails, `save` shows a message, returns `false`, and the screen keeps i
 
 - `src/state/app-data.tsx`: starts the database, holds the data, runs writes in order.
 - `src/components/pen-percent.tsx`: the red pen circle and underline.
+- `src/components/touchable.tsx`: every tappable thing, with a clear ring for keyboard focus.
 - `src/components/month-grid.tsx`: the calendar used for both history and planning.
 - `src/theme/tokens.ts`: every colour, size and text style. `contrast.test.ts` checks the colours.
 - `src/testing/node-db.ts`: runs the app's SQL on Node's SQLite.

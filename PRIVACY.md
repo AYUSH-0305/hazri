@@ -24,7 +24,8 @@ open it can read your attendance. After that, the app you share it with has its 
 - **Run at startup, and keep awake:** let Android restore reminders after a restart and deliver them.
 - **Vibrate:** for notifications.
 
-The notification library also declares permissions for app icon badges, which Hazri doesn't use. The full list from the built app is in `results/apk.txt`.
+The notification library also declares permissions for app icon badges, which Hazri doesn't use. The
+full list from the built app is in `results/apk.txt`.
 
 ## Deleting your data
 
