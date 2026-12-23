@@ -1,7 +1,10 @@
 # Turns the reminder on and accepts Android's permission prompt.
 appId: io.github.ayush0305.hazri
 ---
-- launchApp
+# Maestro grants every permission unless told not to, which would hide the prompt.
+- launchApp:
+    permissions:
+      all: unset
 - tapOn: 'Settings'
 - scrollUntilVisible:
     element:
@@ -9,8 +12,6 @@ appId: io.github.ayush0305.hazri
     centerElement: true
 - tapOn:
     id: 'reminder'
-- tapOn:
-    text: 'Allow'
-    optional: true
+- tapOn: 'Allow'
 - assertVisible: '15 min'
 - takeScreenshot: results/screens/light-reminder

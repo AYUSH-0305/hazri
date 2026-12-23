@@ -237,7 +237,7 @@ const styles = StyleSheet.create({
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   days: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
   // Seven fit across most phones. Narrower ones wrap.
-  dayButton: { minWidth: size.touch, flexGrow: 1, paddingHorizontal: 0 },
+  dayButton: { minWidth: size.touch, paddingHorizontal: 0 },
   slot: { borderTopWidth: 1, paddingTop: space.sm, gap: space.sm },
   slotTop: { flexDirection: 'row', alignItems: 'center' },
   day: { flex: 1 },
