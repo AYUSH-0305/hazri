@@ -1,0 +1,331 @@
+PASS Android src/data/database.test.ts
+  ✓ saves nothing when part of a subject is invalid (4 ms)
+  ✓ saves settings and holidays (3 ms)
+  migrations
+    ✓ create a usable empty database, and are safe to run again (9 ms)
+    ✓ carry version 1 data all the way forward (4 ms)
+    ✓ carry version 2 data forward (2 ms)
+    ✓ leave the old version untouched when a step fails (4 ms)
+    ✓ refuse a database from a newer app (4 ms)
+  marking
+    ✓ marks, changes and clears a timetable class (4 ms)
+    ✓ keeps history when the timetable changes (4 ms)
+    ✓ edits a slot in place, so old marks stay linked (3 ms)
+    ✓ adds, marks and deletes an extra class, but never deletes a timetable mark that way (4 ms)
+    ✓ removes everything belonging to a deleted subject (3 ms)
+  replaceAll
+    ✓ swaps in the backup exactly (3 ms)
+    ✓ keeps the old data if any row is refused (4 ms)
+
+PASS Android src/domain/attendance.test.ts
+  verdict, for any counts and target
+    ✓ missing the allowed number stays at or above target, and one more goes below (236 ms)
+    ✓ attending the needed number reaches target, and one fewer does not (235 ms)
+    ✓ agrees with meetsTarget about which side of the line you are on (3 ms)
+    ✓ is unreachable only at 100% with something missed, and then stays unreachable (4 ms)
+  verdictInSittings, for labs that count as several classes
+    ✓ holds at the boundary in whole sittings (134 ms)
+    ✓ rejects a weight that is not a positive whole number (3 ms)
+  verdict, worked examples
+    ✓ has nothing to say before any class is held (1 ms)
+    ✓ allows no misses at exactly 75%
+    ✓ allows 3 misses at 27 of 33 (1 ms)
+    ✓ needs 5 in a row at 10 of 15
+    ✓ handles a 100% target (1 ms)
+    ✓ handles never having attended
+    ✓ is exact where floating point is not
+    ✓ rejects impossible input {"attended":5,"held":4} at 75 (1 ms)
+    ✓ rejects impossible input {"attended":-1,"held":4} at 75 (1 ms)
+    ✓ rejects impossible input {"attended":1.5,"held":4} at 75
+    ✓ rejects impossible input {"attended":1,"held":4} at 0 (1 ms)
+    ✓ rejects impossible input {"attended":1,"held":4} at 101 (1 ms)
+    ✓ rejects impossible input {"attended":1,"held":4} at 66.67
+  formatPercent
+    ✓ returns null before any class (1 ms)
+    ✓ cuts instead of rounding up to the target
+    ✓ never shows the target when the target is not met (7 ms)
+
+PASS Android src/domain/schedule.test.ts
+  ✓ uses the default target unless the subject has its own
+  classesOn
+    ✓ lists timetable classes in time order, unmarked (2 ms)
+    ✓ shows a mark in place of its timetable class (1 ms)
+    ✓ adds extra classes (1 ms)
+    ✓ skips the timetable on holidays but keeps classes already marked
+    ✓ skips the timetable outside the semester, and includes both end dates
+    ✓ ignores days covered by the starting counts (1 ms)
+  countsOf
+    ✓ adds weights to the starting counts and ignores cancelled and unmarked classes
+    ✓ does not count a class twice when it is before the count-from date (1 ms)
+  unitsLeft
+    ✓ is unknown without a semester end (1 ms)
+    ✓ counts unmarked classes by weight, minus holidays (1 ms)
+  unmarkedBefore
+    ✓ finds the first unmarked day and leaves out today (3 ms)
+    ✓ is null when everything is marked (3 ms)
+
+PASS Android src/screens/today.test.tsx
+  Today
+    ✓ tells a new student what to do first (449 ms)
+    ✓ marks from the dock, moves to the next class, and undoes (1211 ms)
+    ✓ treats a quick second tap as a double tap, not a mark for the next class (34 ms)
+    ✓ marks any row out of order, and undo restores the mark before (39 ms)
+    ✓ lets a future class be cancelled but not attended (18 ms)
+    ✓ names the holiday and the next class on a free day (15 ms)
+    ✓ offers to catch up on earlier classes (16 ms)
+
+PASS Android src/domain/dates.test.ts
+  ✓ writes times on a 12-hour clock
+  local dates
+    ✓ uses the phone clock, so a late-night class keeps its date (1 ms)
+    ✓ survives a trip through a moment in any time zone (12 ms)
+    ✓ adds days across months, years and leap days
+    ✓ undoes itself, and moves the weekday along (17 ms)
+    ✓ knows real weekdays (1 ms)
+    ✓ rejects "2026-02-29"
+    ✓ rejects "2026-13-01"
+    ✓ rejects "2026-00-10"
+    ✓ rejects "2026-1-1" (1 ms)
+    ✓ rejects "2026-04-31"
+    ✓ rejects ""
+    ✓ rejects "2026-12-23T00"
+    ✓ accepts a leap day
+    ✓ lists both ends of a range, and nothing for a backwards one (1 ms)
+  months
+    ✓ moves across years
+    ✓ lays out December 2026 from Tuesday to Thursday
+
+PASS Android src/screens/settings.test.tsx (5.487 s)
+  Settings
+    ✓ saves a valid default as it is typed, and drops an invalid one (3333 ms)
+    ✓ turns a restored reminder off when this phone refuses permission (72 ms)
+    ✓ keeps the reminder off when permission is refused (15 ms)
+    ✓ schedules reminders once switched on (17 ms)
+    ✓ refuses a bad backup and leaves the data alone (12 ms)
+    ✓ replaces data only after the student confirms (66 ms)
+    ✓ says so when a backup could not be saved (11 ms)
+
+PASS Android src/domain/backup.test.ts
+  ✓ reads back exactly what it wrote (9 ms)
+  ✓ refuses ""
+  ✓ refuses "{\"app\":\"hazri\"" (1 ms)
+  ✓ refuses "null"
+  ✓ refuses "{\"app\":\"other\",\"version\":1}"
+  ✓ refuses "{\"app\":\"hazri\",\"version\":2}"
+  ✓ refuses "{\"app\":\"hazri\",\"version\":1}" (1 ms)
+  ✓ refuses an impossible date (1 ms)
+  ✓ refuses a target over 100 (1 ms)
+  ✓ refuses a zero weight (1 ms)
+  ✓ refuses a blank name
+  ✓ refuses attended over held (1 ms)
+  ✓ refuses repeated ids (1 ms)
+  ✓ refuses a slot with no subject (1 ms)
+  ✓ refuses a slot that ends early (1 ms)
+  ✓ refuses a mark with no subject
+  ✓ refuses a mark with no slot
+  ✓ refuses an empty timetable mark (1 ms)
+  ✓ refuses a class marked twice (1 ms)
+  ✓ refuses a backwards holiday
+  ✓ refuses a backwards semester (1 ms)
+
+PASS Android src/domain/standing.test.ts
+  the sentence
+    ✓ for 27 of 33 (target null) (1 ms)
+    ✓ for 3 of 4 (target null)
+    ✓ for 10 of 15 (target null) (1 ms)
+    ✓ for 2 of 3 (target null)
+    ✓ for 0 of 0 (target null)
+    ✓ for 7 of 8 (target 100) (1 ms)
+    ✓ counts in labs when every class of the subject is a lab
+    ✓ says how it counts when a subject mixes lectures and labs (1 ms)
+  semesterWarning
+    ✓ warns when the classes left are not enough (1 ms)
+    ✓ is silent when they are enough, when already on target, or with no end date (2 ms)
+
+PASS Android src/screens/extra-class.test.tsx
+  ✓ adds an unmarked class for the chosen subject and day (53 ms)
+  ✓ refuses a class that ends before it starts (20 ms)
+  ✓ refuses a day covered by the starting counts (12 ms)
+
+PASS Android src/domain/reminders.test.ts
+  ✓ is empty when switched off (1 ms)
+  ✓ fires after the last class of each day in the next two weeks (1 ms)
+  ✓ skips days that are marked, over or on holiday (2 ms)
+  ✓ does not wait for a last class that was cancelled
+  ✓ stays on the same day after a late class
+
+PASS Android src/screens/subjects.test.tsx
+  Subjects
+    ✓ reads each subject out in full, and opens it (39 ms)
+    ✓ shows the latest marks, leaving out classes not marked yet (10 ms)
+    ✓ says what to do when there are none (7 ms)
+  Timetable
+    ✓ lists only days with classes, in order, and opens the subject to edit (8 ms)
+    ✓ explains an empty week (5 ms)
+
+PASS Android src/state/startup-and-save.test.tsx
+  ✓ explains why the data could not be opened: Error: corrupt
+    at Object.<anonymous> (/home/runner/work/hazri/hazri/src/state/startup-and-save.test.tsx:18:4)
+    at ModuleExecutor.exec (/home/runner/work/hazri/hazri/node_modules/jest-runtime/build/index.js:3055:26)
+    at CjsLoader.loadModule (/home/runner/work/hazri/hazri/node_modules/jest-runtime/build/index.js:440:36)
+    at CjsLoader.requireModule (/home/runner/work/hazri/hazri/node_modules/jest-runtime/build/index.js:335:12)
+    at Runtime.requireModule (/home/runner/work/hazri/hazri/node_modules/jest-runtime/build/index.js:4981:27)
+    at jestAdapter (/home/runner/work/hazri/hazri/node_modules/jest-circus/build/runner.js:96:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at runTestInternal (/home/runner/work/hazri/hazri/node_modules/jest-runner/build/testWorker.js:247:16)
+    at runTest (/home/runner/work/hazri/hazri/node_modules/jest-runner/build/testWorker.js:315:7)
+    at Object.worker (/home/runner/work/hazri/hazri/node_modules/jest-runner/build/testWorker.js:479:12) (7 ms)
+  ✓ explains why the data could not be opened: NewerDatabaseError: Database version 9 is newer than this app supports (3).
+    at Object.<anonymous> (/home/runner/work/hazri/hazri/src/state/startup-and-save.test.tsx:19:4)
+    at ModuleExecutor.exec (/home/runner/work/hazri/hazri/node_modules/jest-runtime/build/index.js:3055:26)
+    at CjsLoader.loadModule (/home/runner/work/hazri/hazri/node_modules/jest-runtime/build/index.js:440:36)
+    at CjsLoader.requireModule (/home/runner/work/hazri/hazri/node_modules/jest-runtime/build/index.js:335:12)
+    at Runtime.requireModule (/home/runner/work/hazri/hazri/node_modules/jest-runtime/build/index.js:4981:27)
+    at jestAdapter (/home/runner/work/hazri/hazri/node_modules/jest-circus/build/runner.js:96:13)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at runTestInternal (/home/runner/work/hazri/hazri/node_modules/jest-runner/build/testWorker.js:247:16)
+    at runTest (/home/runner/work/hazri/hazri/node_modules/jest-runner/build/testWorker.js:315:7)
+    at Object.worker (/home/runner/work/hazri/hazri/node_modules/jest-runner/build/testWorker.js:479:12) (2 ms)
+  ✓ reports a mark that was not saved and keeps the screen as it was (38 ms)
+
+PASS Android src/screens/subject-form.test.tsx
+  Subject form
+    ✓ explains what is wrong and saves nothing (49 ms)
+    ✓ saves a subject with its days, copying the time from the last one (52 ms)
+
+PASS Android src/domain/planner.test.ts
+  ✓ changes nothing when no days are picked (1 ms)
+  ✓ marks the day off absent, and assumes the classes before it are attended (1 ms)
+  ✓ does not touch a class that is already marked (3 ms)
+  ✓ costs nothing to take a holiday off
+
+PASS Android src/domain/subject-form.test.ts
+  ✓ trims the name and treats blanks as the default target and zero counts
+  ✓ keeps a target and starting counts
+  ✓ refuses {"name":"  "} (1 ms)
+  ✓ refuses {"name":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+  ✓ refuses {"target":"0"}
+  ✓ refuses {"target":"101"}
+  ✓ refuses {"target":"66.67"} (1 ms)
+  ✓ refuses {"held":"-1"}
+  ✓ refuses {"held":"1001"}
+  ✓ refuses {"held":"4","attended":"5"} (1 ms)
+  ✓ refuses {"attended":"1"}
+  ✓ refuses {"slots":[{"id":null,"weekday":1,"startMin":600,"endMin":600,"weight":1}]}
+
+PASS Android src/screens/holidays.test.tsx
+  ✓ adds a named holiday, and asks for a name when there is none (60 ms)
+  ✓ removes a holiday (12 ms)
+
+PASS Android src/theme/contrast.test.ts
+  light theme
+    ✓ ink on page is readable (4.5:1) (1 ms)
+    ✓ ink on raised is readable (4.5:1)
+    ✓ inkSoft on page is readable (4.5:1) (1 ms)
+    ✓ inkSoft on raised is readable (4.5:1)
+    ✓ pen on page is readable (4.5:1)
+    ✓ pen on raised is readable (4.5:1)
+    ✓ onInk on ink is readable (4.5:1)
+    ✓ onPen on pen is readable (4.5:1) (1 ms)
+    ✓ boxLine on page is visible (3:1)
+    ✓ boxLine on raised is visible (3:1)
+  dark theme
+    ✓ ink on page is readable (4.5:1)
+    ✓ ink on raised is readable (4.5:1) (1 ms)
+    ✓ inkSoft on page is readable (4.5:1)
+    ✓ inkSoft on raised is readable (4.5:1)
+    ✓ pen on page is readable (4.5:1)
+    ✓ pen on raised is readable (4.5:1) (1 ms)
+    ✓ onInk on ink is readable (4.5:1)
+    ✓ onPen on pen is readable (4.5:1)
+    ✓ boxLine on page is visible (3:1)
+    ✓ boxLine on raised is visible (3:1)
+
+PASS Android src/screens/subject.test.tsx
+  Subject detail
+    ✓ shows the percentage and sentence, and edits history from the calendar (102 ms)
+    ✓ copes with a subject that no longer exists (8 ms)
+
+PASS Android src/screens/planner.test.tsx
+  ✓ Planner shows the cost of a day off and saves nothing (72 ms)
+
+PASS Android src/components/touchable.test.tsx
+  ✓ shows a ring only while it has keyboard focus (8 ms)
+
+PASS Android src/state/routes.test.tsx (14.891 s)
+  ✓ goes from an empty app to a marked class through the real routes (1515 ms)
+
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   89.65 |    81.55 |   81.52 |   90.43 |                   
+ app               |    87.5 |       50 |   66.66 |    87.5 |                   
+  _layout.tsx      |    87.5 |       50 |   66.66 |    87.5 | 41                
+  extra-class.tsx  |       0 |        0 |       0 |       0 |                   
+  holidays.tsx     |       0 |        0 |       0 |       0 |                   
+  timetable.tsx    |       0 |        0 |       0 |       0 |                   
+ app/(tabs)        |     100 |      100 |     100 |     100 |                   
+  _layout.tsx      |     100 |      100 |     100 |     100 |                   
+  index.tsx        |       0 |        0 |       0 |       0 |                   
+  planner.tsx      |       0 |        0 |       0 |       0 |                   
+  settings.tsx     |       0 |        0 |       0 |       0 |                   
+  subjects.tsx     |       0 |        0 |       0 |       0 |                   
+ app/subject       |       0 |        0 |       0 |       0 |                   
+  [id].tsx         |       0 |        0 |       0 |       0 |                   
+  edit.tsx         |       0 |        0 |       0 |       0 |                   
+ components        |   92.36 |    83.52 |   83.05 |      92 |                   
+  button.tsx       |     100 |    91.66 |     100 |     100 | 47-53             
+  class-row.tsx    |    87.5 |    66.66 |   66.66 |    87.5 | 60                
+  form.tsx         |   85.71 |    70.83 |   76.47 |   85.18 | 133-138,192,226   
+  icon-button.tsx  |     100 |       60 |     100 |     100 | 25                
+  icon.tsx         |     100 |      100 |     100 |     100 |                   
+  mark-boxes.tsx   |     100 |     91.3 |     100 |     100 | 39,45             
+  mark-dock.tsx    |     100 |     87.5 |     100 |     100 | 68,108            
+  message.tsx      |     100 |      100 |     100 |     100 |                   
+  month-grid.tsx   |   76.47 |    86.36 |      60 |      75 | 40-41,51-57       
+  pen-percent.tsx  |   88.88 |    73.33 |      50 |   88.88 | 28                
+  ...ter-strip.tsx |     100 |    91.66 |     100 |     100 | 30                
+  screen.tsx       |     100 |      100 |     100 |     100 |                   
+  touchable.tsx    |     100 |      100 |     100 |     100 |                   
+  txt.tsx          |     100 |      100 |     100 |     100 |                   
+ data              |   96.61 |    85.71 |     100 |     100 |                   
+  db.ts            |       0 |        0 |       0 |       0 |                   
+  migrations.ts    |   93.75 |    71.42 |     100 |     100 | 109,114           
+  repository.ts    |   97.67 |    92.85 |     100 |     100 | 35                
+ domain            |    99.1 |    94.88 |     100 |     100 |                   
+  attendance.ts    |     100 |      100 |     100 |     100 |                   
+  backup.ts        |   98.61 |    97.14 |     100 |     100 | 111               
+  dates.ts         |     100 |    73.68 |     100 |     100 | 55-137            
+  limits.ts        |     100 |      100 |     100 |     100 |                   
+  planner.ts       |     100 |       90 |     100 |     100 | 48                
+  reminders.ts     |     100 |      100 |     100 |     100 |                   
+  schedule.ts      |    98.5 |    96.29 |     100 |     100 | 46,104            
+  standing.ts      |     100 |    96.66 |     100 |     100 | 26                
+  subject-form.ts  |   96.87 |    96.87 |     100 |     100 | 50                
+  types.ts         |       0 |        0 |       0 |       0 |                   
+ platform          |       0 |        0 |       0 |       0 |                   
+  backup-files.ts  |       0 |        0 |       0 |       0 | 7-45              
+  haptics.ts       |       0 |        0 |       0 |       0 | 7-9               
+  open-database.ts |       0 |        0 |       0 |       0 | 6-14              
+  reminders.ts     |       0 |        0 |       0 |       0 | 6-23              
+ screens           |   86.04 |     71.8 |   73.72 |   87.04 |                   
+  extra-class.tsx  |     100 |     87.5 |     100 |     100 | 21,31,43          
+  holidays.tsx     |    87.5 |    66.66 |   85.71 |      90 | 68-69             
+  planner.tsx      |   88.88 |    66.66 |      80 |   87.87 | 29-34,81,100      
+  settings.tsx     |   86.48 |    85.29 |   71.42 |   86.76 | ...64,190,195-196 
+  subject-form.tsx |   72.88 |       50 |   57.57 |   73.46 | ...59-174,212-222 
+  subject.tsx      |   84.61 |    54.54 |   73.68 |   87.87 | 54,62-66,134      
+  subjects.tsx     |   94.73 |    83.33 |   88.88 |   94.44 | 41                
+  timetable.tsx    |     100 |    66.66 |     100 |     100 | 50-56             
+  today.tsx        |    84.9 |    77.77 |   72.22 |   86.36 | ...85,101,124,150 
+ state             |   95.52 |    82.35 |    90.9 |   98.24 |                   
+  app-data.tsx     |   95.52 |    82.35 |    90.9 |   98.24 | 144               
+ theme             |     100 |       50 |     100 |     100 |                   
+  tokens.ts        |     100 |      100 |     100 |     100 |                   
+  use-theme.ts     |     100 |       50 |     100 |     100 | 6                 
+-------------------|---------|----------|---------|---------|-------------------
+Test Suites: 21 passed, 21 total
+Tests:       172 passed, 172 total
+Snapshots:   0 total
+Time:        24.693 s
+Ran all test suites.
